@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buzón de Avisos de Ruido - Cáceres</title>
+    <style>
+        body {
+            background-color: #D4D4D4;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .inbox-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 { margin: 0; font-size: 1.5em; }
+
+        .badge {
+            background-color: #e74c3c;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .message-list { list-style: none; margin: 0; padding: 0; }
+
+        .message {
+            border-bottom: 1px solid #eeeeee;
+            padding: 20px 30px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .message:hover { background-color: #f9f9f9; }
+
+        .unread {
+            background-color: #f0f4f8;
+            border-left: 5px solid #e74c3c;
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .message-title { font-size: 1.1em; color: #333; font-weight: bold; }
+
+        .btn-delete {
+            background-color: #ffeded;
+            color: #e74c3c;
+            border: 1px solid #e74c3c;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8em;
+        }
+
+        .btn-delete:hover { background-color: #e74c3c; color: white; }
+
+        .message-content {
+            color: #444;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .empty-state {
+            padding: 40px;
+            text-align: center;
+            color: #888;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="inbox-container">
+    <div class="header">
+        <div>
+            <h1>Bandeja de Entrada</h1>
+            <span style="font-size: 0.9em; opacity: 0.8;">Avisos Acústicos Cáceres</span>
+        </div>
+        <div id="counter" class="badge">3 Sin Leer</div>
+    </div>
+
+    <ul id="list" class="message-list">
+        <li class="message unread" id="msg1">
+            <div class="message-header">
+                <span class="message-title">🔴 Alerta Crítica: Zona La Madrila</span>
+                <button class="btn-delete" onclick="deleteMessage('msg1')">Borrar</button>
+            </div>
+            <div class="message-content">
+                Los sonómetros han registrado picos continuos por encima de los 85 dB en las zonas de ocio nocturno. Riesgo inminente de fatiga auditiva y pérdida de audición si la exposición supera las 2 horas.
+            </div>
+        </li>
+
+        <li class="message unread" id="msg2">
+            <div class="message-header">
+                <span class="message-title">🟠 Aviso: Plaza Mayor / Pintores</span>
+                <button class="btn-delete" onclick="deleteMessage('msg2')">Borrar</button>
+            </div>
+            <div class="message-content">
+                Nivel de ruido ambiental elevado debido a la alta concentración de personas y eco estructural. Se recomienda el uso de protección en trabajadores de la zona.
+            </div>
+        </li>
+
+        <li class="message unread" id="msg3">
+            <div class="message-header">
+                <span class="message-title">🟡 Tráfico: Avda. de España (Cánovas)</span>
+                <button class="btn-delete" onclick="deleteMessage('msg3')">Borrar</button>
+            </div>
+            <div class="message-content">
+                Tráfico intenso detectado. Los niveles de contaminación acústica superan los límites de la OMS para zonas residenciales. Se sugiere desviar rutas de paseo.
+            </div>
+        </li>
+    </ul>
+
+    <div id="empty-msg" class="empty-state">
+        <p>🎉 No hay avisos pendientes. <br>La salud auditiva de la zona está bajo control.</p>
+    </div>
+</div>
+
+<script>
+    function deleteMessage(id) {
+        const element = document.getElementById(id);
+        
+        // Animación de salida (opcional)
+        element.style.opacity = '0';
+        element.style.transform = 'translateX(20px)';
+        
+        setTimeout(() => {
+            element.remove();
+            updateCounter();
+        }, 300);
+    }
+
+    function updateCounter() {
+        const remaining = document.querySelectorAll('.message').length;
+        const counter = document.getElementById('counter');
+        const emptyState = document.getElementById('empty-msg');
+
+        if (remaining > 0) {
+            counter.innerText = remaining + " Sin Leer";
+        } else {
+            counter.style.display = 'none';
+            emptyState.style.display = 'block';
+        }
+    }
+</script>
+
+</body>
+</html>
